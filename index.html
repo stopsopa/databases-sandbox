@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>db-diagram</title>
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <db-diagram></db-diagram>
+
+    <script type="module">
+      import "https://stopsopa.github.io/databases/cdn/db-diagram.js";
+
+      const diagram = document.querySelector("db-diagram");
+
+      const KEY = "db-diagram:";
+
+      const defaults = {
+        schemas: {
+          version: 1,
+          tables: [
+            {
+              name: "users",
+              columns: [
+                { name: "id", type: "int", primaryKey: true, autoIncrement: true },
+                { name: "email", type: "varchar(255)", unique: true },
+              ],
+            },
+            {
+              name: "orders",
+              columns: [
+                { name: "id", type: "int", primaryKey: true, autoIncrement: true },
+                { name: "user_id", type: "int" },
+              ],
+            },
+          ],
+          relations: [{ from: { table: "orders", column: "user_id" }, to: { table: "users", column: "id" } }],
+        },
+        positions: undefined,
+        notes: undefined,
+      };
+
+      function read(name) {
+        try {
+          const raw = localStorage.getItem(KEY + name);
+          return raw === null ? defaults[name] : JSON.parse(raw);
+        } catch {
+          return defaults[name];
+        }
+      }
+
+      for (const name of ["schemas", "positions", "notes"]) {
+        diagram[name] = read(name);
+        diagram.addEventListener(name, (e) => localStorage.setItem(KEY + name, JSON.stringify(e.detail)));
+      }
+    </script>
+  </body>
+</html>

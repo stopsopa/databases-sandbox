@@ -96,6 +96,44 @@ python3 "${ctx.configDir}/server.py" "\${PORT}"
 `,
       description: `static server of this directory: xx static [port], default 8080  [server.py]`,
     },
+    [`dev`]: {
+      command: `
+set -e
+export NODE_OPTIONS=""
+cd "${ctx.configDir}/database"
+./node_modules/.bin/vite "\${@}"
+`,
+      description: `vite dev server of database/, the diagram is saved to database/data/*.json`,
+    },
+    [`build`]: {
+      command: `
+set -e
+export NODE_OPTIONS=""
+cd "${ctx.configDir}/database"
+./node_modules/.bin/vite build "\${@}"
+`,
+      description: `vite build of database/ into database/dist`,
+    },
+    [`type`]: {
+      command: `
+set -e
+export NODE_OPTIONS=""
+cd "${ctx.configDir}/database"
+./node_modules/.bin/tsc -b
+echo "types ok"
+`,
+      description: `typecheck database/ (tsc -b)`,
+    },
+    [`lint`]: {
+      command: `
+set -e
+export NODE_OPTIONS=""
+cd "${ctx.configDir}/database"
+./node_modules/.bin/eslint . "\${@}"
+echo "lint ok"
+`,
+      description: `eslint of database/, xx lint --fix to fix`,
+    },
     ...setup,
   };
 };

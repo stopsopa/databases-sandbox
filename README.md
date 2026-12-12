@@ -2,7 +2,7 @@
 
 A sandbox where I test the AI skills published with the
 [stopsopa/databases](https://github.com/stopsopa/databases) repository. The point is to see whether an AI
-agent gets from a skill everything it needs to use the component, without help.
+agent gets from a skill everything it needs to use the component, without help, just pointed at the skill.
 
 Skills tested here:
 

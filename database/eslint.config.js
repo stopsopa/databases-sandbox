@@ -6,7 +6,8 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  // src/wc and src/dbdiagram: copies of https://github.com/stopsopa/databases (npx degit), not linted here
+  globalIgnores(['dist', 'data', 'src/wc', 'src/dbdiagram']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
